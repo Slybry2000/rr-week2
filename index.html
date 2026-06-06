@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<title>The Rowan Report — First Look · Week 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --maroon:#6d1f2c; --maroon-deep:#511620; --ink:#22201f; --ink-soft:#57514c;
+    --ink-faint:#8a8079; --paper:#f4efe7; --paper2:#ffffff; --line:#e3d9c9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Open Sans',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .serif{font-family:'Source Serif 4',Georgia,serif}
+
+  .topbar{border-bottom:1px solid var(--line);background:var(--paper2)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .tb-l{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+  .tb-l b{color:var(--maroon)}
+  .tb-r{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+
+  .hero{padding:74px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:13px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--maroon);margin-bottom:22px}
+  .kicker::before{content:"";width:30px;height:2px;background:var(--maroon);display:inline-block}
+  .hero h1{font-size:60px;line-height:1.04;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .hero .lede{margin-top:24px;font-size:21px;line-height:1.62;color:var(--ink-soft);max-width:800px}
+  .hero .lede b{color:var(--ink);font-weight:700}
+  .note{margin-top:26px;display:inline-block;background:#f6ece3;border:1px solid #e7d3c1;color:#8a5a2b;
+    font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px}
+
+  .sec{padding:56px 0 8px}
+  .sec-k{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon)}
+  .sec h2{font-size:34px;font-weight:600;letter-spacing:-.015em;margin-top:8px;color:var(--ink)}
+  .sec p.sub{margin-top:12px;font-size:18px;color:var(--ink-soft);max-width:780px}
+
+  .feed{display:flex;flex-direction:column;align-items:center;gap:34px;margin-top:34px}
+  .post{width:100%;max-width:600px}
+  .post .lab{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .day{font-weight:800;font-size:15px;color:var(--ink)}
+  .plat{font-weight:700;font-size:12px;letter-spacing:.04em;color:#fff;padding:4px 12px;border-radius:999px}
+  .plat.li{background:#0a66c2}.plat.fb{background:#1877f2}.plat.both{background:linear-gradient(90deg,#0a66c2,#1877f2)}
+  .ptype{font-size:13px;color:var(--ink-faint);font-weight:600}
+  .angle{margin-left:auto;font-style:italic;color:var(--maroon);font-weight:600;font-size:14px;font-family:'Source Serif 4',serif}
+  .post img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 44px rgba(34,32,31,.10)}
+
+  .strip{display:flex;gap:18px;overflow-x:auto;padding:34px 4px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .strip::-webkit-scrollbar{height:9px}
+  .strip::-webkit-scrollbar-thumb{background:#d7c9b4;border-radius:99px}
+  .slide{flex:0 0 auto;width:300px;scroll-snap-align:center}
+  .slide img{width:300px;height:auto;display:block;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 14px 34px rgba(34,32,31,.12)}
+  .slide .n{margin-top:8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-faint);letter-spacing:.1em}
+  .swipehint{font-size:14px;color:var(--ink-faint);font-weight:600;margin-top:4px}
+
+  .feedback{margin:66px 0 20px;background:linear-gradient(180deg,#6d1f2c,#4c1019);color:#f7ece6;
+    border-radius:22px;padding:54px}
+  .feedback .sec-k{color:#e7b9a0}
+  .feedback h2{color:#fff;font-size:38px;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+  .feedback p{margin-top:18px;font-size:19px;line-height:1.6;color:#f0dcd2;max-width:800px}
+  .asks{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+  .ask{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 18px;flex:1 1 200px}
+  .ask b{display:block;font-size:15px;color:#fff;margin-bottom:3px}
+  .ask span{font-size:14px;color:#e9d2c7}
+  .feedback .close{margin-top:30px;font-size:18px;color:#fff;font-weight:600}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:34px 0 60px;color:var(--ink-faint)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em}
+
+  .post-note{width:100%;max-width:600px;margin-top:10px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper2)}
+  .post-note::placeholder{color:var(--ink-faint)}
+  .post-note:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(109,31,44,.10)}
+  .verdict-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .verdict{font-family:inherit;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:13px 22px;cursor:pointer;transition:all .15s}
+  .verdict:hover{background:rgba(255,255,255,.18)}
+  .verdict.on{background:#fff;color:var(--maroon);border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .fb-comments{width:100%;margin-top:16px;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+  .fb-comments::placeholder{color:#e9d2c7}
+  .fb-comments:focus{outline:none;border-color:#fff}
+  .fb-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .fb-send{font-family:inherit;font-weight:800;font-size:16px;color:var(--maroon);background:#fff;border:none;border-radius:999px;padding:15px 28px;cursor:pointer}
+  .fb-send:hover{background:#f3e7df}
+  .fb-copy{font-family:inherit;font-weight:700;font-size:14px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 20px;cursor:pointer}
+  .fb-copy:hover{background:rgba(255,255,255,.10)}
+  .fb-status{margin-top:14px;font-size:14px;color:#f7ece6;min-height:18px}
+
+  @media (max-width:680px){ .hero h1{font-size:38px} }
+</style>
+</head>
+<body>
+
+  <div class="topbar"><div class="wrap">
+    <div class="tb-l">Prepared by <b>Perseid Echo Creations</b></div>
+    <div class="tb-r">For The Rowan Report · Week 2</div>
+  </div></div>
+
+  <header class="hero"><div class="wrap">
+    <div class="kicker">First Look · Week 2</div>
+    <h1 class="serif">A second week,<br/>ready to go.</h1>
+    <p class="lede">Kristin — here's another one, on a heavier story. We took your piece <b>“Fight Loss of Rural Veteran Care”</b> (your interview with Angelo Spinola on the VA's rural rate cuts) and turned it into a full week of ready-to-post social for The Rowan Report. Every number, name, and quote comes straight from your article — fact-checked against it, nothing invented. Given the subject, we kept it straight and restrained. <b>Nothing has been posted.</b> This is yours to react to first.</p>
+    <div class="note">Mockups only — nothing is live. You approve every post before anything goes out.</div>
+  </div></header>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-k">This week · 5 posts</div>
+    <h2 class="serif">A week of posts, in your voice.</h2>
+    <p class="sub">The news straight, why it matters to agencies, and the link back to your article — credible, never hypey, no editorializing on a story this sensitive. Here's how the week would read in the feed.</p>
+  </div></section>
+  <div class="wrap"><div class="feed">
+    <div class="post">
+      <div class="lab"><span class="day">Monday</span><span class="plat li">LinkedIn</span><span class="ptype">Article post</span><span class="angle">“A 43% cut to rural veteran care”</span></div>
+      <img src="assets/posts/01-monday-linkedin.png" alt="Monday LinkedIn post" />
+      <input class="post-note" data-label="Monday · LinkedIn" placeholder="Add a note on this post (optional)" />
+    </div>
+    <div class="post">
+      <div class="lab"><span class="day">Tuesday</span><span class="plat fb">Facebook</span><span class="ptype">Article post</span><span class="angle">“No notice. No comment period.”</span></div>
+      <img src="assets/posts/02-tuesday-facebook.png" alt="Tuesday Facebook post" />
+      <input class="post-note" data-label="Tuesday · Facebook" placeholder="Add a note on this post (optional)" />
+    </div>
+    <div class="post">
+      <div class="lab"><span class="day">Wednesday</span><span class="plat li">LinkedIn</span><span class="ptype">Article post</span><span class="angle">“If they can do it in TX and NM…”</span></div>
+      <img src="assets/posts/03-wednesday-linkedin.png" alt="Wednesday LinkedIn post" />
+      <input class="post-note" data-label="Wednesday · LinkedIn" placeholder="Add a note on this post (optional)" />
+    </div>
+    <div class="post">
+      <div class="lab"><span class="day">Thursday</span><span class="plat fb">Facebook</span><span class="ptype">Article post</span><span class="angle">“Care deserts, one veteran at a time”</span></div>
+      <img src="assets/posts/04-thursday-facebook.png" alt="Thursday Facebook post" />
+      <input class="post-note" data-label="Thursday · Facebook" placeholder="Add a note on this post (optional)" />
+    </div>
+    <div class="post">
+      <div class="lab"><span class="day">Friday</span><span class="plat both">LinkedIn + Facebook</span><span class="ptype">Subscribe CTA</span><span class="angle">“The trusted source for care-at-home news”</span></div>
+      <img src="assets/posts/05-friday-linkedin.png" alt="Friday subscribe CTA post" />
+      <input class="post-note" data-label="Friday · LinkedIn + Facebook" placeholder="Add a note on this post (optional)" />
+    </div>
+  </div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-k">The visuals · 5 cards</div>
+    <h2 class="serif">On-brand, from your real masthead.</h2>
+    <p class="sub">Each post carries its own news card — built on your masthead and maroon, in the same family as last week. Swipe through the five.</p>
+  </div></section>
+  <div class="wrap"><div class="strip">
+    <div class="slide"><img src="assets/cards/01-monday-card.png" alt="Card 1"/><div class="n">MON · 43% CUT</div></div>
+    <div class="slide"><img src="assets/cards/02-tuesday-card.png" alt="Card 2"/><div class="n">TUE · NO NOTICE</div></div>
+    <div class="slide"><img src="assets/cards/03-wednesday-card.png" alt="Card 3"/><div class="n">WED · THE QUOTE</div></div>
+    <div class="slide"><img src="assets/cards/04-thursday-card.png" alt="Card 4"/><div class="n">THU · CARE DESERTS</div></div>
+    <div class="slide"><img src="assets/cards/05-friday-card.png" alt="Card 5"/><div class="n">FRI · SUBSCRIBE</div></div>
+  </div><div class="wrap" style="padding:0"><div class="swipehint">← scroll / swipe to see all 5 →</div></div></div>
+
+  <section class="feedback"><div class="wrap" style="padding:0">
+    <div class="sec-k">Over to you</div>
+    <h2 class="serif">What do you think?</h2>
+    <p>This is the whole point of the pilot — to get it sounding exactly like The Rowan Report before anything goes live. Add a note on any post above, then give your overall verdict here. One tap sends it straight to us.</p>
+    <div class="asks">
+      <div class="ask"><b>The voice</b><span>Does it read like you?</span></div>
+      <div class="ask"><b>The tone</b><span>Right restraint for this story?</span></div>
+      <div class="ask"><b>The cadence</b><span>Five a week feel right?</span></div>
+      <div class="ask"><b>Anything off</b><span>A fact, headline, hashtag — flag it.</span></div>
+    </div>
+
+    <div class="verdict-row">
+      <button type="button" class="verdict" data-v="Approved — go ahead and start posting these">✓ Approve the week</button>
+      <button type="button" class="verdict" data-v="Approve with a few tweaks (see my notes)">✎ Approve with tweaks</button>
+      <button type="button" class="verdict" data-v="Let’s talk before anything goes live">Let’s talk first</button>
+    </div>
+    <textarea id="fb-comments" class="fb-comments" rows="4" placeholder="Overall notes — voice, tone, cadence, anything you’d change (optional)"></textarea>
+    <div class="fb-actions">
+      <button type="button" id="fb-send" class="fb-send">Send my feedback →</button>
+      <button type="button" id="fb-copy" class="fb-copy">Copy it instead</button>
+    </div>
+    <div id="fb-status" class="fb-status"></div>
+    <div class="close">Tap a verdict, add any notes, and hit Send — it comes straight to us, no email app needed. Once you’re happy, we post on your schedule, and you approve every single post first.</div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div>Prepared by Perseid Echo Creations</div>
+    <div>The Rowan Report — Social Pilot · First Look · Week 2</div>
+  </div></footer>
+
+  <script>
+  (function(){
+    var RECIPIENT = "bryan@perseidechocreations.com";
+    var ENDPOINT = "https://formsubmit.co/ajax/" + RECIPIENT;
+    var PREFIX = "The Rowan Report — First Look · Week 2";
+    var chosen = "";
+    var vbtns = document.querySelectorAll(".verdict");
+    vbtns.forEach(function(b){
+      b.addEventListener("click", function(){
+        vbtns.forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        chosen = b.getAttribute("data-v");
+      });
+    });
+    function postNotes(){
+      var notes = {};
+      document.querySelectorAll(".post-note").forEach(function(inp){
+        var v = (inp.value || "").trim();
+        if (v) notes[inp.getAttribute("data-label")] = v;
+      });
+      return notes;
+    }
+    function subject(){
+      var tag = chosen ? (" — " + chosen.split(" —")[0].split(" (")[0]) : "";
+      return PREFIX + tag;
+    }
+    function assembleText(){
+      var lines = ["Verdict: " + (chosen || "(none selected yet)")];
+      var comments = (document.getElementById("fb-comments").value || "").trim();
+      if (comments) lines.push("", "Overall notes:", comments);
+      var notes = postNotes(), keys = Object.keys(notes);
+      if (keys.length){ lines.push("", "Notes on specific posts:"); keys.forEach(function(k){ lines.push("• " + k + ": " + notes[k]); }); }
+      lines.push("", "— from the First Look page (Week 2)");
+      return lines.join("\n");
+    }
+    function setStatus(m, tone){
+      var s = document.getElementById("fb-status");
+      s.textContent = m;
+      s.style.color = tone === "ok" ? "#dff5e6" : (tone === "warn" ? "#ffd9c9" : "#f7ece6");
+    }
+    function mailtoFallback(){
+      window.location.href = "mailto:" + RECIPIENT + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(assembleText());
+    }
+    var sendBtn = document.getElementById("fb-send");
+    sendBtn.addEventListener("click", function(){
+      var payload = {
+        _subject: subject(),
+        _template: "table",
+        _captcha: "false",
+        Verdict: chosen || "(none selected)",
+        "Overall notes": (document.getElementById("fb-comments").value || "").trim() || "(none)"
+      };
+      var notes = postNotes();
+      Object.keys(notes).forEach(function(k){ payload["Post — " + k] = notes[k]; });
+      sendBtn.disabled = true;
+      setStatus("Sending…");
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+        .then(function(j){
+          if (j && (j.success === "true" || j.success === true)) {
+            setStatus("✓ Sent — thank you! We’ll get right on it.", "ok");
+            sendBtn.textContent = "Sent ✓";
+          } else { throw new Error((j && j.message) || "submit_failed"); }
+        })
+        .catch(function(){
+          setStatus("Couldn’t send just now — opening your email as a backup.", "warn");
+          sendBtn.disabled = false;
+          mailtoFallback();
+        });
+    });
+    document.getElementById("fb-copy").addEventListener("click", function(){
+      var text = subject() + "\n\n" + assembleText();
+      function done(){ setStatus("Copied — paste it into an email to " + RECIPIENT + ".", "ok"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+      } else { legacyCopy(text, done); }
+    });
+    function legacyCopy(text, done){
+      var ta = document.createElement("textarea"); ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ setStatus("Couldn’t auto-copy — email us at " + RECIPIENT + ".", "warn"); }
+      document.body.removeChild(ta);
+    }
+  })();
+  </script>
+</body>
+</html>
